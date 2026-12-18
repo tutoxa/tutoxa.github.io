@@ -65,6 +65,18 @@ def render_ekoniva(project, collection, lang):
             for video in sources.get('videos', []) if publication_url(video.get('url'))
         )
         source_note = f'<div class="ek-production-source"><p>{text(sources["note"])}</p><div class="ek-source-links">{source_links}</div><p>{text(sources["videos_label"])}</p><div class="ek-source-links">{video_links}</div></div>'
+    mockup = ''
+    social = collection.get('social_mockup')
+    if social:
+        devices = ''.join(
+            f'<div class="ek-iphone ek-iphone-{escape(screen["position"])}">'
+            f'<div class="ek-iphone-screen">{media(screen)}</div>'
+            '<span class="ek-iphone-island" aria-hidden="true"></span></div>'
+            for screen in social['screens']
+        )
+        backdrop = local_url(social.get('background'))
+        background = f'<div class="ek-phone-backdrop" style="background-image: url(&quot;{escape(backdrop)}&quot;)" aria-hidden="true"></div>' if backdrop else ''
+        mockup = f'<section id="instagram-presence" class="ek-social" aria-label="{text(social["label"])}"><figure><div class="ek-phone-stage">{background}<span class="ek-device-credit">{text(social["credit"])}</span><div class="ek-phone-composition">{devices}</div></div><figcaption><span>{text(social["label"])}</span><span>{text(social["caption"])}</span></figcaption><p class="ek-device-note">{text(social["note"])}</p></figure></section>'
     base = '/' if index == 0 else '/de.html'
     roles = ''.join(f'<li>{escape(role)}</li>' for role in project['role'][index])
     headings = collection['headings']
@@ -77,6 +89,7 @@ def render_ekoniva(project, collection, lang):
   <p class="ek-introduction">{text(collection['intro'])}</p>
   <p class="ek-role">{text(collection['role'])}</p>
  </section>
+ {mockup}
  <section id="ek-showcase" class="ek-showcase" aria-label="{text(collection['showcase_label'])}" aria-roledescription="{["carousel", "Karussell"][index]}" tabindex="0"
           data-status="{["Media slot", "Medienplatz"][index]}">
   <p class="ek-preview-note">{text(collection['review_note'])}</p>

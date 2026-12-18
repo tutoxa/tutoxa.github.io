@@ -84,3 +84,49 @@
   .ek-ready .ek-panel { transition: none; }
 }
 .ek-slot strong { overflow-wrap: anywhere; hyphens: auto; }
+
+/* Replace the screen paths in ekoniva.json; the device chrome stays in CSS. */
+.ek-social { width: min(calc(100% - 56px), 1248px); margin: 28px auto 46px; }
+.ek-social figure { margin: 0; }
+.ek-phone-stage { position: relative; isolation: isolate; overflow: hidden; height: clamp(560px, 56vw, 700px); border-radius: 8px; background: #e9eae5; }
+.ek-phone-backdrop { position: absolute; z-index: -2; inset: -18%; width: 136%; height: 136%; background-size: cover; background-position: center; filter: blur(62px) saturate(.55); opacity: .28; pointer-events: none; }
+.ek-phone-stage::after { content: ''; position: absolute; z-index: -1; inset: 0; background: radial-gradient(ellipse at 25% 20%, #ffffffa6, transparent 65%), linear-gradient(125deg, #e6e8e050, #d9dcd200); pointer-events: none; }
+.ek-device-credit { position: absolute; z-index: 1; top: 28px; left: 32px; color: #4c514a; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+.ek-phone-composition { position: absolute; inset: 0; perspective: 1600px; }
+.ek-iphone { --phone-width: 285px; position: absolute; width: var(--phone-width); padding: 4px; border: 1px solid #d5d8d2; border-radius: calc(var(--phone-width) * .16); background: linear-gradient(100deg, #646b65, #d5d9d3 3%, #8d958e 5%, #e7eae5 50%, #737c74 97%, #3a423b); box-shadow: 2px 2px 1px #ffffff90 inset, -2px -2px 2px #24312680 inset, 14px 23px 24px #29352625, 32px 55px 72px #29352628; }
+.ek-iphone-screen { overflow: hidden; border: 6px solid #141815; border-radius: calc(var(--phone-width) * .145); background: white; }
+.ek-iphone-screen img { display: block; width: 100%; height: auto; }
+.ek-iphone-island { position: absolute; top: 14px; left: 50%; width: 27%; height: 17px; border-radius: 20px; background: #101310; transform: translateX(-50%); box-shadow: 0 0 0 1px #050805; }
+.ek-iphone-island::after { content: ''; position: absolute; width: 5px; height: 5px; right: 10px; top: 6px; border-radius: 50%; background: #1b2631; box-shadow: 0 0 1px #506781 inset; }
+.ek-iphone::before, .ek-iphone::after { content: ''; position: absolute; width: 3px; border-radius: 2px; background: linear-gradient(90deg, #727b74, #d2d7d1); }
+.ek-iphone::before { top: 22%; left: -3px; height: 10%; }
+.ek-iphone::after { top: 27%; right: -3px; height: 12%; }
+.ek-iphone-back { --phone-width: 265px; z-index: 1; left: 38%; top: 103px; transform: translateX(-50%) rotate(-13deg) rotateY(8deg); }
+.ek-iphone-front { z-index: 2; left: 60%; top: 44px; transform: translateX(-50%) rotate(8deg) rotateY(-8deg); }
+.ek-social figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 15px 0 5px; font-size: 12px; color: #555a52; }
+.ek-social figcaption > span:first-child { color: var(--ink); font-size: 14px; }
+.ek-device-note { margin: 0; max-width: 720px; font-size: 11px; line-height: 1.6; color: #777c73; }
+@media (min-width: 701px) and (max-width: 1000px) {
+  .ek-phone-stage { height: 600px; }
+  .ek-iphone { --phone-width: 255px; }
+  .ek-iphone-back { --phone-width: 230px; left: 34%; top: 80px; }
+  .ek-iphone-front { left: 66%; top: 28px; }
+}
+@media (max-width: 700px) {
+  .ek-social { width: calc(100% - 36px); margin: 24px auto 32px; }
+  .ek-phone-stage { height: 550px; }
+  .ek-device-credit { top: 18px; left: 18px; font-size: 9px; }
+  .ek-phone-backdrop { filter: blur(34px) saturate(.55); }
+  .ek-iphone { --phone-width: clamp(184px, 52vw, 225px); padding: 3px; }
+  .ek-iphone-screen { border-width: 5px; }
+  .ek-iphone-back { --phone-width: clamp(160px, 46vw, 199px); left: 37%; top: 115px; }
+  .ek-iphone-front { left: 62%; top: 44px; }
+  .ek-iphone-island { top: 12px; height: 13px; }
+  .ek-iphone-island::after { width: 4px; height: 4px; top: 4px; right: 7px; }
+  .ek-social figcaption { flex-direction: column; gap: 5px; margin-top: 12px; font-size: 11px; }
+}
+
+@media (max-width: 360px) {
+  .ek-iphone-back { left: 41%; }
+  .ek-iphone-front { left: 59%; }
+}

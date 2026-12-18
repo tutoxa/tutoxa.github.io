@@ -334,5 +334,55 @@
         "integration": "external-link-only; no downloaded file or embed"
       }
     ]
+  },
+  "social_mockup": {
+    "label": [
+      "Instagram presence",
+      "Instagram-Auftritt"
+    ],
+    "credit": "EkoNiva / Instagram",
+    "caption": [
+      "EkoNiva’s Instagram profile and feed, shown in iPhone mockups.",
+      "Das Instagram-Profil und der Feed von EkoNiva auf zwei iPhone-Mockups."
+    ],
+    "note": [
+      "The screenshots capture the account at the time they were taken.",
+      "Die Screenshots zeigen den Stand des Kontos zum Zeitpunkt der Aufnahme."
+    ],
+    "background": "/media/ekoniva/production/kitchen-set-960.webp",
+    "screens": [
+      {
+        "position": "back",
+        "type": "image",
+        "title": [
+          "Instagram profile",
+          "Instagram-Profil"
+        ],
+        "src": "/media/ekoniva/instagram-profile.webp",
+        "width": 832,
+        "height": 1800,
+        "alt": [
+          "Supplied EkoNiva Instagram profile screenshot displayed inside an iPhone mockup.",
+          "Bereitgestellter Screenshot des EkoNiva-Instagram-Profils in einem iPhone-Mockup."
+        ],
+        "source_file": "эконива 1.PNG"
+      },
+      {
+        "position": "front",
+        "type": "image",
+        "title": [
+          "Instagram feed",
+          "Instagram-Feed"
+        ],
+        "src": "/media/ekoniva/instagram-selection.webp",
+        "width": 739,
+        "height": 1600,
+        "alt": [
+          "Supplied EkoNiva Instagram feed screenshot with food, dairy products and people, displayed inside an iPhone mockup.",
+          "Bereitgestellter Screenshot des EkoNiva-Instagram-Feeds mit Lebensmitteln, Milchprodukten und Menschen in einem iPhone-Mockup."
+        ],
+        "source_file": "эконива 2.PNG"
+      }
+    ]
   }
 }
